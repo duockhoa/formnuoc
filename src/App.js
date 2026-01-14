@@ -64,7 +64,7 @@ function App() {
       if (result.status === 'success') {
         setMessage('✅ Gửi dữ liệu thành công!');
         setFormData({
-          ngay: '',
+          ...formData,
           vitri: '',
           dodan: '',
           nhietdo: '',
