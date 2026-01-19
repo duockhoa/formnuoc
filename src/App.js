@@ -20,7 +20,8 @@ function App() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === 'vitri') {
-      switch (value[0]) {
+      const startName = value.split('.')[0];
+      switch (startName) {
         case '1':
           setIsw1w2(true);
           setIsw3w4(false);
@@ -56,7 +57,14 @@ function App() {
 
     try {
       const scriptUrl = 'https://script.google.com/macros/s/AKfycbw5LgHhsb3PRBjL9ZtopWWH5nJbuYxP9UJpn17GnFwN9Tk6aVFK8k_ckhMiibcENsTcCQ/exec';
-      const url = `${scriptUrl}?data=${encodeURIComponent(JSON.stringify(formData))}`;
+      if (formData.visinh == 0) {
+        formData.visinh = '<1';
+      }
+      const data = {
+        ...formData,
+        vitri: "W" + formData.vitri
+      }
+      const url = `${scriptUrl}?data=${encodeURIComponent(JSON.stringify(data))}`;
 
       const response = await fetch(url);
       const result = await response.json();
@@ -83,6 +91,8 @@ function App() {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-blue-100 to-blue-200 p-4">
       <div className="w-full max-w-2xl bg-white rounded-lg shadow-xl p-8">
+        <div className='text-right'>  <a href='https://docs.google.com/spreadsheets/d/19ZdV3udbbbPO-0V6AvnRF3fsccN9pYCgAi9zydJ26gg/edit?gid=0#gid=0'> Xem kq </a></div>
+
         <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
           Form Nhập Kết Quả Nước
         </h1>
