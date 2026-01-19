@@ -46,6 +46,7 @@ function App() {
     }
     setFormData({
       ...formData,
+
       [name]: value
     });
   };
@@ -62,6 +63,11 @@ function App() {
       }
       const data = {
         ...formData,
+        dodan: "'" + formData.dodan,
+        nhietdo: "'" + formData.nhietdo,
+        visinh: "'" + formData.visinh,
+        ph: "'" + formData.ph,
+        can: "'" + formData.can,
         vitri: "W" + formData.vitri
       }
       const url = `${scriptUrl}?data=${encodeURIComponent(JSON.stringify(data))}`;
